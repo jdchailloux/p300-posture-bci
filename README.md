@@ -2,13 +2,14 @@
 
 Analysis code for the article:
 
-> Chailloux Peguero, J.D.; Mendoza-Montoya, O.; Antelis, J.M.; Fabregas, E.; Farias, G.; Velastin, S.A. **Effect of Sitting and Supine Postures on Visual Event-Related Potentials and the Online Performance of a P300-Based Brain–Computer Interface.** *Sensors* (under review).
+> Chailloux Peguero, J.D.; Mendoza-Montoya, O.; Antelis, J.M.; Fabregas, E.; Farias, G.; Velastin, S.A. **Effect of Sitting and Supine Postures on Visual Event-Related Potentials and the Online Performance of a P300-Based Brain–Computer Interface.** *Sensors* **2026** (accepted).
 
-The study asks whether a P300-based brain–computer interface (BCI) works equally well when the user is sitting or lying supine. This question matters for people with amyotrophic lateral sclerosis (ALS), who become bedridden as the disease progresses. Ten healthy participants used a five-item visual P300 BCI in both postures. The code in this repository reproduces every table and figure of the article from the public EEG dataset.
+The study asks whether a P300-based brain–computer interface (BCI) works equally well when the user is sitting or lying supine. This question matters for people with amyotrophic lateral sclerosis (ALS), who become bedridden as the disease progresses. Ten healthy participants used a five-item visual P300 BCI in both postures. The code in this repository reproduces every table and figure of the article and of its Supplementary Material from the public EEG dataset.
 
 ## Requirements
 - MATLAB with the Signal Processing and Statistics and Machine Learning toolboxes (tested with R2026a; R2023a or later recommended).
 - [FieldTrip](https://www.fieldtriptoolbox.org), used for ERP pre-processing.
+- [EEGLAB](https://sccn.ucsd.edu/eeglab) with the ICLabel plug-in, used only by `s09_early_activity.m` (ICA-based artifact check).
 - The public dataset *P300-BCI EEG dataset: sitting vs. supine posture* (Zenodo, DOI: [10.5281/zenodo.23787196](https://doi.org/10.5281/zenodo.23787196)). Unzip it in any folder.
 
 ## Quick start
@@ -16,45 +17,73 @@ The study asks whether a P300-based brain–computer interface (BCI) works equal
    ```
    git clone https://github.com/jdchailloux/p300-posture-bci.git
    ```
-2. Edit `config.m`: set `datasetDir` to the unzipped dataset, and `fieldtripDir` to your FieldTrip installation (or add FieldTrip to the MATLAB path).
-3. In MATLAB, run `run_all`. It takes about 15–20 min.
+2. Edit `config.m`: set `datasetDir` to the unzipped dataset, and `fieldtripDir` to your FieldTrip installation (or add FieldTrip to the MATLAB path). Add EEGLAB to the MATLAB path.
+3. In MATLAB, run `run_all`. It takes about 40–60 min.
 
-Results (CSV) and figures (PDF) are written to `output/`.
+Results (CSV) and figures (PDF) are written to `output/`. The scripts must run in the order of `run_all.m`, because later scripts read the outputs of earlier ones; `run_all` runs each script in its own workspace.
+
+## Reproducibility
+All results are deterministic (fixed random seeds and exact permutation tests), except the ICA decomposition of `s09_early_activity.m`, which can differ slightly between EEGLAB versions and machines. In our tests, two independent runs gave the same values reported in the article (ICLabel classes, number of participants with cardiac components, and the effect of their removal); only non-reported decimals changed (below 0.015 µV).
 
 ## What each script reproduces
-| Script | Output | Article |
+| Script | Main outputs | Article |
 |---|---|---|
-| `analysis/s01_online_metrics.m` | `online_metrics.csv` | Table 2, Table S3 |
-| `analysis/s02_offline_cross_validation.m` | `offline_cv.csv` | Table 1, Table S2 |
-| `analysis/s03_erp_analysis.m` | `erp_trial_counts.csv`, ERP figures | Figures 3–6, Figure S1, Table S1 |
-| `analysis/s04_figure_online_metrics.m` | `online_metrics_SIT_vs_SUP.pdf` | Figure 7 |
+| `s01_online_metrics.m` | `online_metrics.csv` | Table 2, Table S3 |
+| `s02_offline_cross_validation.m` | `offline_cv.csv` | Table 1, Table S2 |
+| `s03_erp_analysis.m` | `erp_trial_counts.csv`, `erp_subject_level.mat`, `SIT_SUP_comparison_PO8_9subs.pdf`, `SIT_SUP_signif_diff_9subs.pdf` | Figure 6, Table S1 |
+| `s04_figure_online_metrics.m` | `online_metrics_SIT_vs_SUP.pdf` | Figure 7 |
+| `s05_effect_sizes.m` | `effect_sizes.csv` | Effect sizes and confidence intervals (Sections 3.2, 3.3) |
+| `s06_cross_posture.m` | `cross_posture.csv` | Table 3 |
+| `s07_pseudo_online_transfer.m` | `pseudo_online.csv`, `pseudo_online_summary.csv` | Simulated online operation (Section 3.4); leave-one-run-out cross-validation (column `BA_LOPO`, Section 3.2) |
+| `s08_stopping_rule.m` | `stopping_rule.csv`, `stopping_rule_summary.csv` | Table S4 |
+| `s09_early_activity.m` | `early_activity.csv`, `iclabel_summary.csv` | Early fronto-central activity (Section 3.1) |
+| `s10_cluster_permutation.m` | `cluster_permutation.csv`, `po8_windows_TminusNT.csv`, `SIT/SUP_topo_9subs_cluster.pdf`, `cluster_tmaps_*.pdf`, `PO8_TvsNT_9subs.pdf` | Figures 3–5, Figure S2 |
+| `s11_figure_early_activity.m` | `FigS_early_activity_FzCz.pdf` | Figure S3 |
+| `s12_filter_rhythm_latency.m` | `stim_rhythm_psd.csv`, `erp_rhythm_amplitude.csv`, `erp_latencies.csv` | Stimulation rhythm and latencies (Section 3.1) |
+| `s13_figure_rhythm_latency.m` | `FigS_rhythm_latency.pdf` | Figure S4 |
+| `s14_band_comparison.m` | `band_comparison.csv` | Alternative pass bands (Section 3.2) |
+| `s15_figure_S1_topo.m` | `FigS1_SIT_SUP_comparison_topo_9subs.pdf` | Figure S1 |
+| `s16_figure_transfer.m` | `cross_posture_transfer.pdf` | Figure 8 |
+| `s17_artifacts_separability_order.m` | `artifacts_separability.csv`, `order_effects.csv` | Table S5, artifact and posture-order analyses (Section 3.2) |
+
+Figures 1 and 2 of the article (photographs of the set-up and screenshots of the BCI) are not generated by code.
 
 ## Methods implemented
-- **Online metrics:** accuracy, detection time (from the trial-start marker to the BCI decision, over correct selections), and ITR (Wolpaw et al., 2002).
+- **Online metrics:** accuracy, detection time (from the trial-start marker to the BCI decision, over correct selections), and ITR (Wolpaw et al., 2002); number of flashes per selection and behaviour of the adaptive stopping rule.
 - **Offline classification:** follows Mendoza-Montoya (2018).
   - Amplitude-based epoch rejection.
-  - FIR band-pass filter, 4–14 Hz.
+  - FIR band-pass filter, 4–14 Hz (alternative bands 0.5–15, 0.5–8 and 1–14 Hz as a sensitivity analysis).
   - CCA spatial filter with three components.
   - LDA with Ledoit–Wolf shrinkage.
-  - Stratified five-fold cross-validation, reporting balanced accuracy.
+  - Stratified five-fold cross-validation (and leave-one-run-out), reporting balanced accuracy, AUC and d′.
+- **Cross-posture transfer:** classifiers trained in one posture, in the other, or in both (pooled and size-matched pooled), evaluated offline on the same folds and in a simulated online operation that replays the recordings with the stopping rule of the online system.
 - **ERP analysis:**
-  - Pre-processing in FieldTrip: demean, detrend, 4–14 Hz band-pass, and z-score artifact rejection.
+  - Pre-processing in FieldTrip: demean, detrend, 4–14 Hz band-pass, and z-score artifact rejection; a 0.5–15 Hz version as a sensitivity analysis.
   - Subject-level grand averages.
-  - Significance of each grand-average ERP against its pre-stimulus baseline, estimated with a kernel density estimator.
-  - Comparison of the two postures with a paired Wilcoxon signed-rank test, corrected with Benjamini–Hochberg FDR.
-- **Statistics:** two-sided Wilcoxon signed-rank tests for paired samples.
+  - Subject-level cluster-based permutation tests (Maris & Oostenveld, 2007) over channels and time, with all 512 sign flips: target vs. non-target in each posture, posture × stimulus interaction, and target ERPs between postures (`src/clusterPermPaired.m`).
+  - Uncorrected comparison of the target ERPs between postures with a paired Wilcoxon signed-rank test, corrected with Benjamini–Hochberg FDR.
+  - Checks of the early fronto-central activity: ICA with ICLabel, causal vs. zero-phase filters, and overlap with preceding flashes.
+  - Stimulation-locked (SSVEP) component and fractional-area latencies.
+- **Artifacts and posture order:** amplitude-rejection rate, high-frequency (muscle) indices, and posture-order effects.
+- **Statistics:** two-sided Wilcoxon signed-rank tests for paired samples, with Hodges–Lehmann estimates of the paired difference and their exact confidence intervals (`src/pairedStats.m`).
+- **Figures:** exported with `src/exportFigure.m`, which uses typographic minus signs and en dashes as in the article.
 
 ## Repository structure
 ```
 config.m        paths and study constants
 run_all.m       runs the whole analysis
-src/            functions: data loading, epoching, online metrics, ITR, classification
-analysis/       one script per table or figure group
+src/            functions: data loading, epoching, online metrics, ITR, classification,
+                paired statistics, cluster-based permutation test, figure export
+analysis/       one script per table, figure or analysis
 tools/          export_dataset.m: conversion of the original BrainTec .ebr files to the public CSV format
 ```
 
 ## Note on the online analysis
 An earlier version of the online analysis script did not reset the trial counter between the two postures. As a result, the detection time in the sitting posture was underestimated. `src/onlineSelections.m` computes each recording independently, and the article reports the corrected values.
+
+## Version history
+- **v1.1.0** (December 2026): version of the accepted article. Adds the analyses of the revision (cluster-based permutation tests, cross-posture transfer, simulated online operation, stopping rule, early activity, stimulation rhythm and latencies, alternative pass bands, artifacts and posture order), the Supplementary Material, and the new figure numbering. The kernel density test of the first version is no longer used in the article.
+- First version (November 2026): version of the submitted manuscript.
 
 ## Citation
 If you use this code, please cite the article and the dataset (see `CITATION.cff`).
@@ -63,4 +92,4 @@ If you use this code, please cite the article and the dataset (see `CITATION.cff
 The code is released under the MIT License (see `LICENSE`). The dataset is distributed separately under CC BY 4.0.
 
 ## Contact
-Juan David Chailloux Peguero (jdavid.chailloux@tec.mx). Corresponding author: Sergio A. Velastin (sergio.velastin@ieee.org).
+Juan David Chailloux Peguero (jdavid.chailloux@tec.mx). Corresponding authors: Gonzalo Farias (gonzalo.farias@pucv.cl) and Sergio A. Velastin (sergio.velastin@ieee.org).

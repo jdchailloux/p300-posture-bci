@@ -1,6 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the article and the dataset."
 title: "p300-posture-bci: analysis code for the sitting vs. supine P300-BCI study"
+version: "1.1.0"
+date-released: "2026-12-16"
 type: software
 license: MIT
 repository-code: "https://github.com/jdchailloux/p300-posture-bci"
@@ -23,7 +25,7 @@ authors:
     affiliation: "Pontificia Universidad Católica de Valparaíso"
   - family-names: "Velastin"
     given-names: "Sergio A."
-    affiliation: "Queen Mary University of London"
+    affiliation: "Universidad Carlos III de Madrid"
     email: "sergio.velastin@ieee.org"
 references:
   - type: dataset
@@ -46,7 +48,8 @@ preferred-citation:
   type: article
   title: "Effect of Sitting and Supine Postures on Visual Event-Related Potentials and the Online Performance of a P300-Based Brain–Computer Interface"
   journal: "Sensors"
-  status: submitted
+  status: in-press
+  year: 2026
   authors:
     - family-names: "Chailloux Peguero"
       given-names: "Juan David"

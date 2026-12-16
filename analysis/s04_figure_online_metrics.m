@@ -31,5 +31,5 @@ for k = 1:size(metrics, 1)
     ax.YLim = [yl(1) - 0.08*span, yl(2) + 0.25*span]; ax.FontSize = 9; ax.Box = "on";
     ylabel(ax, metrics{k, 3}); title(ax, metrics{k, 4}, FontWeight="normal"); grid(ax, "on")
 end
-exportgraphics(fig, fullfile(figDir, "online_metrics_SIT_vs_SUP.pdf"), ContentType="vector");
+exportFigure(fig, fullfile(figDir, "online_metrics_SIT_vs_SUP.pdf"), ContentType="vector");
 close(fig)

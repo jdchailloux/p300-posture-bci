@@ -121,7 +121,7 @@ for p = 1:2
     legend(axL, h, ["Target" "Non-target" "p > 0.975" "p < 0.025"], Location="north", Box="off");
     axis(axL, "off")
     title(axL, postures(p) + " (n = 9)", FontSize=9)
-    exportgraphics(fig, fullfile(figDir, postures(p) + "_topo_9subs.pdf"), ContentType="vector");
+    exportFigure(fig, fullfile(figDir, postures(p) + "_topo_9subs.pdf"), ContentType="vector");
     close(fig)
 end
 
@@ -135,7 +135,7 @@ for p = 1:2
     ax.YTick = 1:nChan; ax.YTickLabel = labels; ax.FontSize = 9;
     xlabel(ax, "Time (s)"), ylabel(ax, "Channel")
     title(ax, postures(p) + ": significant positive (green) / negative (orange) deflections", FontWeight="normal", FontSize=8)
-    exportgraphics(fig, fullfile(figDir, "Sig_" + postures(p) + "_9subs.pdf"), ContentType="vector");
+    exportFigure(fig, fullfile(figDir, "Sig_" + postures(p) + "_9subs.pdf"), ContentType="vector");
     close(fig)
 end
 
@@ -150,7 +150,7 @@ for p = 1:2
     plot(ax, time, x, Color=colT, LineWidth=1.5)
     styleAxes(ax, time, yl, "PO8 - " + postures(p))
     xlabel(ax, "Time (s)"), ylabel(ax, "Amplitude (\muV)")
-    exportgraphics(fig, fullfile(figDir, postures(p) + "_PO8_9subs.pdf"), ContentType="vector");
+    exportFigure(fig, fullfile(figDir, postures(p) + "_PO8_9subs.pdf"), ContentType="vector");
     close(fig)
 end
 
@@ -159,7 +159,7 @@ for c = 1:nChan
     fig = figure(Color="w", Units="centimeters", Position=[2 2 9 7]);
     ax = axes(fig);
     plotSitVsSup(ax, time, squeeze(erpT(:, 1, c, :)), squeeze(erpT(:, 2, c, :)), pDiff(c, :), alpha, yl, labels(c))
-    exportgraphics(fig, fullfile(figDir, "SIT_SUP_comparison_" + labels(c) + "_9subs.pdf"), ContentType="vector");
+    exportFigure(fig, fullfile(figDir, "SIT_SUP_comparison_" + labels(c) + "_9subs.pdf"), ContentType="vector");
     close(fig)
 end
 fig = figure(Color="w", Units="centimeters", Position=[2 2 18 20]);
@@ -167,7 +167,7 @@ tl = tiledlayout(fig, 4, 2, TileSpacing="compact", Padding="compact");
 for c = find(labels ~= "PO8")
     plotSitVsSup(nexttile(tl), time, squeeze(erpT(:, 1, c, :)), squeeze(erpT(:, 2, c, :)), pDiff(c, :), alpha, yl, labels(c))
 end
-exportgraphics(fig, fullfile(figDir, "FigS1_SIT_SUP_comparison_7channels_9subs.pdf"), ContentType="vector");
+exportFigure(fig, fullfile(figDir, "FigS1_SIT_SUP_comparison_7channels_9subs.pdf"), ContentType="vector");
 close(fig)
 
 % Figure 6b: map of samples with significant SIT vs SUP differences
@@ -179,7 +179,7 @@ xline(ax, 0, ":k", LineWidth=1.2)
 ax.YTick = 1:nChan; ax.YTickLabel = labels; ax.FontSize = 9;
 xlabel(ax, "Time (s)"), ylabel(ax, "Channel")
 title(ax, "SIT vs SUP: paired Wilcoxon signed-rank, p < 0.05", FontWeight="normal", FontSize=8)
-exportgraphics(fig, fullfile(figDir, "SIT_SUP_signif_diff_9subs.pdf"), ContentType="vector");
+exportFigure(fig, fullfile(figDir, "SIT_SUP_signif_diff_9subs.pdf"), ContentType="vector");
 close(fig)
 
 %% Peak amplitudes at PO8 (subject level) for the text
