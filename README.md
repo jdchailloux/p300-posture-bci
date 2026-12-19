@@ -2,7 +2,7 @@
 
 Analysis code for the article:
 
-> Chailloux Peguero, J.D.; Mendoza-Montoya, O.; Antelis, J.M.; Fabregas, E.; Farias, G.; Velastin, S.A. **Effect of Sitting and Supine Postures on Visual Event-Related Potentials and the Online Performance of a P300-Based Brain–Computer Interface.** *Sensors* **2026** (accepted).
+> Chailloux Peguero, J.D.; Mendoza-Montoya, O.; Antelis, J.M.; Fabregas, E.; Farias, G.; Velastin, S.A. **Effect of Sitting and Supine Postures on Visual Event-Related Potentials and the Online Performance of a P300-Based Brain–Computer Interface.** *Sensors* **2026**, *26*, 7982. https://doi.org/10.3390/s26247982
 
 The study asks whether a P300-based brain–computer interface (BCI) works equally well when the user is sitting or lying supine. This question matters for people with amyotrophic lateral sclerosis (ALS), who become bedridden as the disease progresses. Ten healthy participants used a five-item visual P300 BCI in both postures. The code in this repository reproduces every table and figure of the article and of its Supplementary Material from the public EEG dataset.
 
@@ -82,6 +82,7 @@ tools/          export_dataset.m: conversion of the original BrainTec .ebr files
 An earlier version of the online analysis script did not reset the trial counter between the two postures. As a result, the detection time in the sitting posture was underestimated. `src/onlineSelections.m` computes each recording independently, and the article reports the corrected values.
 
 ## Version history
+- **v1.1.1** (December 2026): adds the DOI and bibliographic data of the published article (README and `CITATION.cff`). No code changes.
 - **v1.1.0** (December 2026): version of the accepted article. Adds the analyses of the revision (cluster-based permutation tests, cross-posture transfer, simulated online operation, stopping rule, early activity, stimulation rhythm and latencies, alternative pass bands, artifacts and posture order), the Supplementary Material, and the new figure numbering. The kernel density test of the first version is no longer used in the article.
 - First version (November 2026): version of the submitted manuscript.
 
